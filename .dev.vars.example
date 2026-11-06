@@ -1,0 +1,12 @@
+# Copy to .dev.vars for local development (this file is not committed).
+
+# --- Demo: simulated Cloudflare API, nothing is created in your account ---
+DEMO_MODE=true
+ADMIN_PASSWORD=demo-admin-password
+SESSION_SECRET=local-development-secret-at-least-24-chars
+ALLOW_SIGNUP=true
+
+# --- Real Cloudflare API (set DEMO_MODE=false) ---
+# CF_API_TOKEN=...      # Account: Cloudflare Tunnel → Edit, Zone: DNS → Edit
+# CF_ACCOUNT_ID=...
+# CF_ZONE_ID=...        # zone of BASE_DOMAIN

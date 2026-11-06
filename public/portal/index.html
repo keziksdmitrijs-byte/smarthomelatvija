@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Klienta portāls — SmartHomeLatvija</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/app.css">
+<script type="module" src="/assets/js/portal.js"></script>
+</head>
+<body>
+<div id="demo" class="demo-banner" hidden></div>
+<header class="app-header">
+  <div class="row">
+    <div class="app-left">
+      <a class="app-brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#0D1B24"/><path d="M7 14.5 14 8.5l7 6V21a1 1 0 0 1-1 1h-3.5v-4.5h-5V22H8a1 1 0 0 1-1-1v-6.5Z" stroke="#C8F169" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span id="brand-title">Klienta portāls</span>
+      </a>
+      <nav class="app-nav" id="nav" aria-label="Portāla navigācija" hidden></nav>
+    </div>
+    <div class="app-right">
+      <div class="lang-mini" role="group" aria-label="Valoda / Язык / Language">
+        <button type="button" data-lang="lv" aria-pressed="true">LV</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <span id="who"></span>
+      <button class="btn btn-ghost btn-sm" id="logout" type="button" hidden>Iziet</button>
+    </div>
+  </div>
+</header>
+<main id="app" class="app-main" aria-live="polite">
+  <p class="muted">Ielādējam…</p>
+</main>
+<noscript><p class="app-main">Portālam nepieciešams JavaScript.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Cloudflare Pages project: static site in /public, API in /functions, database in D1.
+# Secrets (CF_API_TOKEN, CF_ACCOUNT_ID, CF_ZONE_ID, ADMIN_PASSWORD, SESSION_SECRET)
+# are NOT stored here — set them in the Cloudflare dashboard or with
+#   npx wrangler pages secret put <NAME>
+# For local development put them into .dev.vars (see .dev.vars.example).
+
+name = "smarthomelatvija"
+compatibility_date = "2025-09-01"
+pages_build_output_dir = "public"
+
+[vars]
+# Client addresses look like <name>.BASE_DOMAIN — the zone must be on Cloudflare.
+BASE_DOMAIN = "smarthomelatvija.lv"
+# Where cloudflared on the client's Home Assistant should send traffic.
+DEFAULT_SERVICE = "http://homeassistant.local:8123"
+# How many homes one client account may connect.
+MAX_CONNECTIONS_PER_CLIENT = "3"
+# "true" lets anyone register without an invite link. Keep "false" in production.
+ALLOW_SIGNUP = "false"
+# DNS record limit of the zone (Free plan: 200 for zones added after 2024-09-01, 1000 before).
+DNS_RECORD_LIMIT = "200"
+# "true" replaces the Cloudflare API with a local simulation (for testing only).
+DEMO_MODE = "false"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "smarthomelatvija"
+# Replace with the id printed by: npx wrangler d1 create smarthomelatvija
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
