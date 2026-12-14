@@ -31,6 +31,7 @@
     </button>
     <div class="nav-box" id="site-nav">
       <nav class="main-nav" aria-label="Galvenā navigācija">
+        <a href="#goals" data-i18n="nav.goals">Ko tas dos</a>
         <a href="#about" data-i18n="nav.about">Kāpēc mēs</a>
         <a href="#services" data-i18n="nav.services">Pakalpojumi</a>
         <a href="#cases" data-i18n="nav.cases">Gadījumi</a>
@@ -74,32 +75,48 @@
         </ul>
       </div>
 
-      <div class="home-panel" role="img" aria-label="Gudrās mājas paneļa piemērs" data-i18n-attr="aria-label:panel.aria">
+      <div class="home-panel" role="group" aria-label="Gudrās mājas paneļa piemērs" data-i18n-attr="aria-label:panel.aria">
         <div class="hp-head">
           <span class="hp-title" data-i18n="panel.title">Mājas</span>
           <span class="hp-addr"><span class="dot ok"></span><span class="mono">majas-nams.smarthomelatvija.lv</span></span>
         </div>
-        <div class="hp-card">
+        <p class="hp-try" data-i18n="panel.try">Pamēģiniet — spiediet pogas, kā savā telefonā</p>
+        <div class="hp-card" id="hp-gate">
           <span class="hp-label" data-i18n="panel.gate">Ieejas vārti</span>
-          <span class="hp-value" data-i18n="panel.gate.state">Aizvērti</span>
-          <span class="hp-chip" data-i18n="panel.gate.btn">Atvērt</span>
+          <span class="hp-value" id="hp-gate-state">Aizvērti</span>
+          <button class="hp-btn" type="button" id="hp-gate-btn">Atvērt</button>
         </div>
         <div class="hp-card">
           <span class="hp-label" data-i18n="panel.living">Viesistaba</span>
-          <span class="hp-value">21,5 °C</span>
-          <span class="hp-note" data-i18n="panel.living.note">Apkure: lētās stundas režīms</span>
+          <span class="hp-value"><span id="hp-temp">21,5</span> °C</span>
+          <div class="hp-steps">
+            <button class="hp-btn ghost" type="button" id="hp-temp-down" aria-label="−0,5 °C">−</button>
+            <button class="hp-btn ghost" type="button" id="hp-temp-up" aria-label="+0,5 °C">+</button>
+          </div>
         </div>
         <div class="hp-card">
           <span class="hp-label" data-i18n="panel.air">Gaiss guļamistabā</span>
-          <span class="hp-value">CO₂ 640 ppm</span>
-          <span class="hp-note" data-i18n="panel.air.note">Rekuperators pielāgojas automātiski</span>
+          <span class="hp-value">CO₂ <span id="hp-co2">640</span> ppm</span>
+          <button class="hp-btn ghost" type="button" id="hp-air-btn">Ieslēgt jaudīgāk</button>
         </div>
-        <div class="hp-card">
+        <div class="hp-card" id="hp-leak">
           <span class="hp-label" data-i18n="panel.leak">Ūdens noplūde</span>
-          <span class="hp-value" data-i18n="panel.leak.state">Viss kārtībā</span>
-          <span class="hp-note" data-i18n="panel.leak.note">Vārsts aizvērsies pats</span>
+          <span class="hp-value" id="hp-leak-state">Viss kārtībā</span>
+          <button class="hp-btn ghost" type="button" id="hp-leak-btn">Simulēt noplūdi</button>
         </div>
+        <p class="hp-log" id="hp-log" role="status" aria-live="polite"></p>
       </div>
+    </div>
+  </section>
+
+  <section id="goals" class="section goals-section">
+    <div class="wrap stack-48">
+      <div class="section-head">
+        <h2 data-i18n="goals.title">Kas jums ir svarīgi?</h2>
+        <p class="muted" data-i18n="goals.lead">Izvēlieties vienu vai vairākas lietas — parādīsim, ko gudrā māja jums konkrēti dos. Bez tehniskiem terminiem.</p>
+      </div>
+      <div class="goals" id="goals-list" role="group" aria-label="Kas jums ir svarīgi?" data-i18n-attr="aria-label:goals.title"></div>
+      <div class="goal-result" id="goal-result" aria-live="polite"></div>
     </div>
   </section>
 
@@ -275,6 +292,10 @@
             <label for="c-email" data-i18n="form.email">E-pasts</label>
             <input class="input" id="c-email" name="email" type="email" autocomplete="email" maxlength="200">
           </div>
+          <fieldset class="field wide topics">
+            <legend data-i18n="form.topics">Kas jūs interesē? (var izvēlēties vairākus)</legend>
+            <div class="topic-chips" id="topic-chips"></div>
+          </fieldset>
           <div class="field wide">
             <label for="c-msg" data-i18n="form.message">Pastāstiet par savu mājokli un vēlmēm</label>
             <textarea class="textarea" id="c-msg" name="message" rows="4" maxlength="4000"></textarea>
@@ -293,6 +314,11 @@
     </div>
   </section>
 </main>
+
+<div class="mobile-bar" id="mobile-bar">
+  <a class="btn btn-ghost" href="tel:+37129814911"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span data-i18n="bar.call">Zvanīt</span></a>
+  <a class="btn btn-lime" href="#contact" data-i18n="bar.request">Pieteikties</a>
+</div>
 
 <footer class="site-footer dark">
   <div class="wrap footer-row">

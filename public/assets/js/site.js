@@ -1,4 +1,5 @@
 import { detectLang, saveLang, translateDom } from './i18n.js';
+import './interactive.js';
 
 const DICT = {
   ru: {
@@ -71,6 +72,9 @@ const DICT = {
     'form.ok': 'Спасибо! Я свяжусь с вами в течение 24 часов.', 'form.err': 'Не удалось отправить. Пожалуйста, позвоните или напишите на e-mail.',
     'form.need': 'Укажите имя и телефон или e-mail.', 'form.sending': 'Отправляем…',
     'footer.calc': 'Калькулятор',
+    'nav.goals': 'Что это даст', 'panel.try': 'Попробуйте — нажимайте кнопки, как в своём телефоне',
+    'goals.title': 'Что для вас важно?', 'goals.lead': 'Выберите одно или несколько — покажем, что именно даст вам умный дом. Без технических терминов.',
+    'form.topics': 'Что вас интересует? (можно выбрать несколько)', 'bar.call': 'Позвонить', 'bar.request': 'Оставить заявку',
   },
   en: {
     skip: 'Skip to content',
@@ -142,6 +146,9 @@ const DICT = {
     'form.ok': "Thank you! I'll get back to you within 24 hours.", 'form.err': "Couldn't send. Please call or e-mail instead.",
     'form.need': 'Please give your name and a phone number or e-mail.', 'form.sending': 'Sending…',
     'footer.calc': 'Calculator',
+    'nav.goals': 'What you get', 'panel.try': 'Try it — tap the buttons, just like on your phone',
+    'goals.title': 'What matters to you?', 'goals.lead': "Pick one or more — we'll show what a smart home will actually do for you. No technical jargon.",
+    'form.topics': 'What are you interested in? (pick any)', 'bar.call': 'Call', 'bar.request': 'Get in touch',
   },
 };
 
@@ -162,6 +169,7 @@ function setLang(next) {
   lang = next;
   saveLang(next);
   translateDom(document, DICT, next);
+  document.dispatchEvent(new CustomEvent('shl:lang', { detail: next }));
   document.querySelectorAll('.lang-switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
   const url = new URL(location.href);
   if (next === 'lv') url.searchParams.delete('lang');
