@@ -130,7 +130,7 @@ function setLang(next) {
   if (next === 'lv') url.searchParams.delete('lang');
   else url.searchParams.set('lang', next);
   history.replaceState(null, '', url);
-  $('quote').href = next === 'lv' ? '/#contact' : `/?lang=${next}#contact`;
+  $('quote').href = next === 'lv' ? '/kontakti/' : `/kontakti/?lang=${next}`;
   show(step);
 }
 

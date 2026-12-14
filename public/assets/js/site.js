@@ -1,5 +1,6 @@
 import { detectLang, saveLang, translateDom } from './i18n.js';
 import './interactive.js';
+import './house.js';
 
 const DICT = {
   ru: {
@@ -72,6 +73,16 @@ const DICT = {
     'form.ok': 'Спасибо! Я свяжусь с вами в течение 24 часов.', 'form.err': 'Не удалось отправить. Пожалуйста, позвоните или напишите на e-mail.',
     'form.need': 'Укажите имя и телефон или e-mail.', 'form.sending': 'Отправляем…',
     'footer.calc': 'Калькулятор',
+    'nav.solutions': 'Решения', 'nav.how': 'Как работаем',
+    'demo.title': 'Попробуйте сами', 'demo.lead': 'Нажимайте кнопки — на картинке увидите, что происходит в доме, а на телефон придёт сообщение.',
+    'demo.scenes': 'Готовые сценарии — одна кнопка, много действий', 'house.title': 'Иллюстрация умного дома',
+    'more.title': 'Узнайте больше', 'more.sol': 'Почему Home Assistant, как он экономит деньги и реальные примеры с ценами.',
+    'more.how': 'От консультации до готовой системы — 4 простых шага.', 'more.rem': 'Ваш дом в телефоне из любого места — без абонентской платы.',
+    'cta.band': 'Готовы начать? Рассчитайте стоимость или напишите нам.',
+    'sol.h1': 'Решения, которые экономят деньги и время', 'sol.lead': 'Home Assistant объединяет ваши устройства в одну систему, которая работает у вас дома. Вот почему это выгодно.',
+    'how.h1': 'От идеи до готового дома', 'how.lead': 'Мы всё делаем за вас — вам остаётся пользоваться. А если нужно, помогаем и удалённо.',
+    'title.home': 'Умный дом в Латвии — установка Home Assistant', 'title.sol': 'Решения и примеры', 'title.how': 'Как мы работаем и удалённый доступ',
+    'title.faq': 'Частые вопросы', 'title.contact': 'Контакты',
     'nav.goals': 'Что это даст', 'panel.try': 'Попробуйте — нажимайте кнопки, как в своём телефоне',
     'goals.title': 'Что для вас важно?', 'goals.lead': 'Выберите одно или несколько — покажем, что именно даст вам умный дом. Без технических терминов.',
     'form.topics': 'Что вас интересует? (можно выбрать несколько)', 'bar.call': 'Позвонить', 'bar.request': 'Оставить заявку',
@@ -146,6 +157,16 @@ const DICT = {
     'form.ok': "Thank you! I'll get back to you within 24 hours.", 'form.err': "Couldn't send. Please call or e-mail instead.",
     'form.need': 'Please give your name and a phone number or e-mail.', 'form.sending': 'Sending…',
     'footer.calc': 'Calculator',
+    'nav.solutions': 'Solutions', 'nav.how': 'How we work',
+    'demo.title': 'Try it yourself', 'demo.lead': "Press the buttons — the picture shows what happens in the house, and a message arrives on the phone.",
+    'demo.scenes': 'Ready-made scenes — one button, many actions', 'house.title': 'Smart home illustration',
+    'more.title': 'Learn more', 'more.sol': 'Why Home Assistant, how it saves money, and real examples with prices.',
+    'more.how': 'From consultation to a finished system — 4 simple steps.', 'more.rem': 'Your home on your phone from anywhere — with no subscription.',
+    'cta.band': 'Ready to start? Estimate the cost or write to us.',
+    'sol.h1': 'Solutions that save money and time', 'sol.lead': 'Home Assistant joins your devices into one system that runs in your home. Here is why it pays off.',
+    'how.h1': 'From idea to a finished home', 'how.lead': 'We do everything for you — you just use it. And if needed, we help remotely too.',
+    'title.home': 'Smart home in Latvia — Home Assistant installation', 'title.sol': 'Solutions and examples', 'title.how': 'How we work and remote access',
+    'title.faq': 'FAQ', 'title.contact': 'Contact',
     'nav.goals': 'What you get', 'panel.try': 'Try it — tap the buttons, just like on your phone',
     'goals.title': 'What matters to you?', 'goals.lead': "Pick one or more — we'll show what a smart home will actually do for you. No technical jargon.",
     'form.topics': 'What are you interested in? (pick any)', 'bar.call': 'Call', 'bar.request': 'Get in touch',
@@ -170,6 +191,17 @@ function setLang(next) {
   saveLang(next);
   translateDom(document, DICT, next);
   document.dispatchEvent(new CustomEvent('shl:lang', { detail: next }));
+  const tk = document.documentElement.dataset.titleKey;
+  if (tk) {
+    if (!window.__lvTitle) window.__lvTitle = document.title;
+    document.title = next === 'lv' ? window.__lvTitle : `${(DICT[next] && DICT[next][tk]) || ''} | SmartHomeLatvija`;
+  }
+  document.querySelectorAll('a[href^="/"]').forEach((a) => {
+    const u = new URL(a.getAttribute('href'), location.origin);
+    if (u.pathname.startsWith('/api') || u.pathname.startsWith('/admin')) return;
+    if (next === 'lv') u.searchParams.delete('lang'); else u.searchParams.set('lang', next);
+    a.setAttribute('href', u.pathname + u.search + u.hash);
+  });
   document.querySelectorAll('.lang-switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
   const url = new URL(location.href);
   if (next === 'lv') url.searchParams.delete('lang');
@@ -204,7 +236,7 @@ function showStatus(kind, text) {
   statusBox.textContent = text;
 }
 
-form.addEventListener('submit', async (e) => {
+if (form) form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(form).entries());
   if (!data.name.trim() || (!data.phone.trim() && !data.email.trim())) {

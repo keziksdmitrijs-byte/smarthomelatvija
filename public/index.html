@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="lv">
+<html lang="lv" data-title-key="title.home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gudrā māja Latvijā — Home Assistant uzstādīšana | SmartHomeLatvija</title>
-<meta name="description" content="Gudrās mājas ierīkošana ar Home Assistant: lokāli, bez ikmēneša maksas, ar drošu attālināto piekļuvi. Konsultācija, projektēšana, uzstādīšana un atbalsts.">
+<meta name="description" content="Gudrās mājas ierīkošana ar Home Assistant: lokāli, bez ikmēneša maksas, ar drošu attālināto piekļuvi. Pamēģiniet interaktīvo māju.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="lv" href="https://smarthomelatvija.lv/">
 <link rel="alternate" hreflang="ru" href="https://smarthomelatvija.lv/?lang=ru">
@@ -14,6 +14,7 @@
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/house.css">
 <script type="module" src="/assets/js/site.js"></script>
 </head>
 <body>
@@ -31,13 +32,12 @@
     </button>
     <div class="nav-box" id="site-nav">
       <nav class="main-nav" aria-label="Galvenā navigācija">
-        <a href="#goals" data-i18n="nav.goals">Ko tas dos</a>
-        <a href="#about" data-i18n="nav.about">Kāpēc mēs</a>
-        <a href="#services" data-i18n="nav.services">Pakalpojumi</a>
-        <a href="#cases" data-i18n="nav.cases">Gadījumi</a>
-        <a href="#remote" data-i18n="nav.remote">Attālinātā piekļuve</a>
-        <a href="#faq" data-i18n="nav.faq">BUJ</a>
-        <a href="#contact" data-i18n="nav.contact">Kontakti</a>
+        <a href="/risinajumi/" data-i18n="nav.solutions">Risinājumi</a>
+        <a href="/ka-stradajam/" data-i18n="nav.how">Kā strādājam</a>
+        <a href="/ka-stradajam/#remote" data-i18n="nav.remote">Attālinātā piekļuve</a>
+        <a href="/calculator/" data-i18n="footer.calc">Kalkulators</a>
+        <a href="/buj/" data-i18n="nav.faq">BUJ</a>
+        <a href="/kontakti/" data-i18n="nav.contact">Kontakti</a>
       </nav>
       <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Valoda / Язык / Language">
@@ -56,7 +56,8 @@
 
 <main id="main">
   <section class="hero dark">
-    <div class="wrap hero-row">
+    <div class="wrap stack-48">
+      <div class="hero-row">
       <div class="hero-text">
         <div class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Home Assistant uzstādīšana un atbalsts</span></div>
         <h1 data-i18n-html="hero.title">Gudrā māja —<br>vienkārši un nedārgi</h1>
@@ -66,7 +67,7 @@
             <span data-i18n="cta.calc">Aprēķināt izmaksas</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost-dark btn-lg" href="#contact" data-i18n="cta.contact">Sazināties</a>
+          <a class="btn btn-ghost-dark btn-lg" href="/kontakti/" data-i18n="cta.contact">Sazināties</a>
         </div>
         <ul class="ticks">
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8F169" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span data-i18n="hero.f1">Atvērtā koda programmatūra</span></li>
@@ -75,36 +76,151 @@
         </ul>
       </div>
 
-      <div class="home-panel" role="group" aria-label="Gudrās mājas paneļa piemērs" data-i18n-attr="aria-label:panel.aria">
-        <div class="hp-head">
-          <span class="hp-title" data-i18n="panel.title">Mājas</span>
-          <span class="hp-addr"><span class="dot ok"></span><span class="mono">majas-nams.smarthomelatvija.lv</span></span>
+      </div>
+      <div class="demo" id="demo">
+        <div class="demo-stage">
+          <svg class="house" id="house" viewBox="0 0 900 560" role="img" aria-labelledby="house-title">
+  <title id="house-title" data-i18n="house.title">Gudrās mājas ilustrācija</title>
+  <defs>
+    <clipPath id="clip-win-bed"><rect x="300" y="228" width="104" height="70" rx="4"/></clipPath>
+    <clipPath id="clip-win-liv"><rect x="300" y="360" width="124" height="74" rx="4"/></clipPath>
+    <clipPath id="clip-win-kit"><rect x="690" y="362" width="86" height="56" rx="4"/></clipPath>
+    <linearGradient id="g-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect class="sky" x="0" y="0" width="900" height="480"/>
+  <g class="stars">
+    <circle cx="60" cy="60" r="2"/><circle cx="150" cy="110" r="1.6"/><circle cx="210" cy="40" r="1.8"/>
+    <circle cx="420" cy="30" r="1.4"/><circle cx="700" cy="50" r="2"/><circle cx="820" cy="110" r="1.6"/><circle cx="120" cy="200" r="1.4"/>
+  </g>
+  <circle class="sun" cx="110" cy="95" r="34"/>
+  <path class="moon" d="M128 66a34 34 0 1 0 22 60 28 28 0 1 1-22-60Z"/>
+
+  <!-- Ground -->
+  <rect class="ground" x="0" y="470" width="900" height="90"/>
+  <rect class="drive" x="0" y="470" width="250" height="90"/>
+  <path class="tree" d="M200 470v-60"/>
+  <circle class="tree-top" cx="200" cy="380" r="40"/>
+
+  <!-- Gate -->
+  <g class="gate-post"><rect x="18" y="392" width="14" height="80" rx="3"/><rect x="236" y="392" width="14" height="80" rx="3"/></g>
+  <g class="gate" id="h-gate">
+    <rect class="gate-frame" x="34" y="402" width="200" height="66" rx="4"/>
+    <path class="gate-bars" d="M54 406v58M74 406v58M94 406v58M114 406v58M134 406v58M154 406v58M174 406v58M194 406v58M214 406v58"/>
+  </g>
+  <g class="car" id="h-car">
+    <rect x="60" y="486" width="150" height="34" rx="12"/>
+    <path d="M88 486l18-24h58l22 24Z"/>
+    <circle class="wheel" cx="92" cy="522" r="12"/><circle class="wheel" cx="180" cy="522" r="12"/>
+  </g>
+
+  <!-- House body -->
+  <path class="roof" d="M246 206 560 64l314 142Z"/>
+  <rect class="wall" x="266" y="200" width="588" height="272"/>
+  <!-- Rooms -->
+  <rect class="room" id="r-bed" x="278" y="210" width="290" height="116"/>
+  <rect class="room" id="r-tech" x="578" y="210" width="264" height="116"/>
+  <rect class="room" id="r-liv" x="278" y="338" width="370" height="124"/>
+  <rect class="room" id="r-kit" x="658" y="338" width="184" height="124"/>
+  <!-- Room lights (glow) -->
+  <rect class="glow" x="278" y="210" width="290" height="116" fill="url(#g-light)"/>
+  <rect class="glow" x="578" y="210" width="264" height="116" fill="url(#g-light)"/>
+  <rect class="glow" x="278" y="338" width="370" height="124" fill="url(#g-light)"/>
+  <rect class="glow" x="658" y="338" width="184" height="124" fill="url(#g-light)"/>
+  <!-- Lamps -->
+  <g class="lamps">
+    <path d="M423 210v14M723 210v14M463 338v14M750 338v14"/>
+    <circle class="bulb" cx="423" cy="230" r="7"/><circle class="bulb" cx="723" cy="230" r="7"/>
+    <circle class="bulb" cx="463" cy="358" r="7"/><circle class="bulb" cx="750" cy="358" r="7"/>
+  </g>
+
+  <!-- Windows -->
+  <rect class="win" x="300" y="228" width="104" height="70" rx="4"/>
+  <rect class="win" x="300" y="360" width="124" height="74" rx="4"/>
+  <rect class="win" x="690" y="362" width="86" height="56" rx="4"/>
+  <g class="blinds">
+    <g clip-path="url(#clip-win-bed)"><rect class="blind" x="300" y="228" width="104" height="70"/></g>
+    <g clip-path="url(#clip-win-liv)"><rect class="blind" x="300" y="360" width="124" height="74"/></g>
+    <g clip-path="url(#clip-win-kit)"><rect class="blind" x="690" y="362" width="86" height="56"/></g>
+  </g>
+  <path class="win-frame" d="M352 228v70M300 263h104M362 360v74M300 397h124M733 362v56"/>
+
+  <!-- Bedroom: bed + CO2 display -->
+  <rect class="furn" x="430" y="290" width="120" height="30" rx="6"/>
+  <rect class="furn-2" x="430" y="280" width="34" height="18" rx="5"/>
+  <g class="co2" id="h-co2">
+    <rect x="474" y="232" width="78" height="30" rx="6"/>
+    <text x="513" y="252" text-anchor="middle"><tspan id="h-co2-val">1150</tspan> ppm</text>
+  </g>
+
+  <!-- Tech room: recuperator -->
+  <rect class="rec" x="740" y="262" width="88" height="56" rx="6"/>
+  <circle class="rec-fan" cx="784" cy="290" r="16"/>
+  <path class="rec-blades" id="h-fan" d="M784 276v28M770 290h28"/>
+  <!-- Ducts -->
+  <path class="duct" d="M740 280H600V220H300"/>
+  <path class="duct" d="M760 262v-40"/>
+  <path class="duct" d="M600 280v66H300"/>
+  <path class="airflow" d="M740 280H600V220H300"/>
+  <path class="airflow" d="M600 280v66H300"/>
+
+  <!-- Living room: sofa, radiator, thermometer -->
+  <rect class="furn" x="470" y="418" width="140" height="36" rx="8"/>
+  <rect class="furn-2" x="470" y="404" width="140" height="18" rx="6"/>
+  <g class="rad" id="h-rad">
+    <rect x="300" y="440" width="124" height="18" rx="3"/>
+    <path d="M318 440v18M336 440v18M354 440v18M372 440v18M390 440v18M408 440v18"/>
+  </g>
+  <g class="heatwaves">
+    <path d="M320 432c-6-8 6-14 0-22M362 432c-6-8 6-14 0-22M404 432c-6-8 6-14 0-22"/>
+  </g>
+  <g class="thermo">
+    <rect x="560" y="352" width="76" height="30" rx="6"/>
+    <text x="598" y="372" text-anchor="middle"><tspan id="h-temp">19,0</tspan> °C</text>
+  </g>
+
+  <!-- Kitchen: cabinet, sink, pipe, valve, puddle -->
+  <rect class="furn" x="676" y="424" width="154" height="38" rx="3"/>
+  <rect class="sink" x="696" y="418" width="56" height="8" rx="3"/>
+  <path class="pipe" d="M724 462v14M836 466H724"/>
+  <g class="valve" id="h-valve">
+    <circle cx="800" cy="466" r="9"/>
+    <path class="valve-x" d="M795 461l10 10M805 461l-10 10"/>
+  </g>
+  <ellipse class="puddle" cx="720" cy="470" rx="52" ry="6"/>
+  <path class="drip" d="M724 478c-3 5-3 8 0 9 3-1 3-4 0-9Z"/>
+
+  <!-- Camera + alarm -->
+  <g class="cam" id="h-cam">
+    <rect x="270" y="186" width="30" height="14" rx="3"/>
+    <circle class="cam-led" cx="294" cy="193" r="3"/>
+  </g>
+  <g class="shield">
+    <path d="M846 140 826 148v14c0 12 9 21 20 24 11-3 20-12 20-24v-14Z"/>
+    <path class="shield-tick" d="m838 162 6 6 10-11"/>
+  </g>
+
+  <!-- Room labels -->
+  <g class="labels">
+    <text x="288" y="320" data-h="bed">Guļamistaba</text>
+    <text x="588" y="320" data-h="tech">Tehniskā telpa</text>
+    <text x="288" y="350" data-h="liv">Viesistaba</text>
+    <text x="668" y="350" data-h="kit">Virtuve</text>
+  </g>
+</svg>
+
+          <div class="notif" id="notif" role="status" aria-live="polite"><span class="notif-ico"><svg width="16" height="16" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M7 14.5 14 8.5l7 6V21a1 1 0 0 1-1 1h-3.5v-4.5h-5V22H8a1 1 0 0 1-1-1v-6.5Z" stroke="#0D1B24" stroke-width="2.2" stroke-linejoin="round"/></svg></span><div class="notif-txt"><b>Mājas</b><span></span></div></div>
         </div>
-        <p class="hp-try" data-i18n="panel.try">Pamēģiniet — spiediet pogas, kā savā telefonā</p>
-        <div class="hp-card" id="hp-gate">
-          <span class="hp-label" data-i18n="panel.gate">Ieejas vārti</span>
-          <span class="hp-value" id="hp-gate-state">Aizvērti</span>
-          <button class="hp-btn" type="button" id="hp-gate-btn">Atvērt</button>
+        <div class="demo-controls">
+          <div><h2 class="demo-title" data-i18n="demo.title">Pamēģiniet paši</h2><p class="demo-note" data-i18n="demo.lead">Spiediet pogas — attēlā redzēsiet, kas notiek mājā, un telefonā atnāks ziņa.</p></div>
+          <div class="toggles" id="toggles"></div>
+          <h3 data-i18n="demo.scenes">Gatavi scenāriji — viena poga, daudz darbību</h3>
+          <div class="scenes" id="scenes"></div>
         </div>
-        <div class="hp-card">
-          <span class="hp-label" data-i18n="panel.living">Viesistaba</span>
-          <span class="hp-value"><span id="hp-temp">21,5</span> °C</span>
-          <div class="hp-steps">
-            <button class="hp-btn ghost" type="button" id="hp-temp-down" aria-label="−0,5 °C">−</button>
-            <button class="hp-btn ghost" type="button" id="hp-temp-up" aria-label="+0,5 °C">+</button>
-          </div>
-        </div>
-        <div class="hp-card">
-          <span class="hp-label" data-i18n="panel.air">Gaiss guļamistabā</span>
-          <span class="hp-value">CO₂ <span id="hp-co2">640</span> ppm</span>
-          <button class="hp-btn ghost" type="button" id="hp-air-btn">Ieslēgt jaudīgāk</button>
-        </div>
-        <div class="hp-card" id="hp-leak">
-          <span class="hp-label" data-i18n="panel.leak">Ūdens noplūde</span>
-          <span class="hp-value" id="hp-leak-state">Viss kārtībā</span>
-          <button class="hp-btn ghost" type="button" id="hp-leak-btn">Simulēt noplūdi</button>
-        </div>
-        <p class="hp-log" id="hp-log" role="status" aria-live="polite"></p>
       </div>
     </div>
   </section>
@@ -120,204 +236,34 @@
     </div>
   </section>
 
-  <section id="about" class="section">
-    <div class="wrap stack-48">
-      <div class="section-head">
-        <h2 data-i18n="about.title">Kāpēc izvēlēties mūsu risinājumu</h2>
-        <p class="muted" data-i18n="about.lead">Mēs strādājam ar Home Assistant — atvērtu platformu, kas nav piesaistīta vienam ražotājam un darbojas jūsu mājās, nevis kāda mākonī.</p>
-      </div>
-      <div class="grid-3">
-        <article class="card">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
-          <h3 data-i18n="about.1.t">Atvērtā koda</h3>
-          <p class="muted" data-i18n="about.1.d">Pilnībā bezmaksas programmatūra ar aktīvu kopienu un pastāvīgu attīstību.</p>
-        </article>
-        <article class="card">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 1-3 2.2 0 3 6 1.6 6 4.6 0 1.2-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5M12 6.5v11"/></svg>
-          <h3 data-i18n="about.2.t">Nelielas izmaksas</h3>
-          <p class="muted" data-i18n="about.2.d">Gudrās ierīces maksā nedaudz vairāk par parastiem slēdžiem, bet ietaupa uz vadu vilkšanu un elektriķa darbu.</p>
-        </article>
-        <article class="card">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4a2 2 0 1 0 4 0V5h2v6h-2a2 2 0 1 0 0 4h2v6h-6v-2a2 2 0 1 0-4 0v2H3v-6h2a2 2 0 1 0 0-4H3V5h6Z"/></svg>
-          <h3 data-i18n="about.3.t">3000+ integrācijas</h3>
-          <p class="muted" data-i18n="about.3.d">Pievienojam gandrīz jebkuru gudro ierīci — neatkarīgi no ražotāja.</p>
-        </article>
-        <article class="card">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-          <h3 data-i18n="about.4.t">Pilnīga elastība</h3>
-          <p class="muted" data-i18n="about.4.d">Automatizācijas pielāgojam tieši jūsu ikdienai, nevis otrādi.</p>
-        </article>
-        <article class="card">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>
-          <h3 data-i18n="about.5.t">Nav abonēšanas maksas</h3>
-          <p class="muted" data-i18n="about.5.d">Vienreizēja investīcija — sistēma strādā bez ikmēneša maksājumiem.</p>
-        </article>
-        <article class="card">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
-          <h3 data-i18n="about.6.t">Drošība un privātums</h3>
-          <p class="muted" data-i18n="about.6.d">Sistēma darbojas lokāli — jūsu dati paliek jūsu mājās.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section class="section white">
-    <div class="wrap split">
-      <div class="split-side stack-20">
-        <h2 data-i18n="save.title">Kā gudrā māja ietaupa naudu</h2>
-        <p class="muted" data-i18n="save.lead">Ietaupījums nāk no trim vietām: mazāk elektromontāžas darbu, mazāk iztērētas enerģijas un mazāk bojājumu.</p>
-        <a class="btn" href="/calculator/" data-i18n="cta.calc">Aprēķināt izmaksas</a>
-      </div>
-      <ol class="numbered">
-        <li><span class="num">01</span><div><h3 data-i18n="save.1.t">Ekonomija uz elektromontāžu</h3><p class="muted" data-i18n="save.1.d">Gudrās ierīces aizstāj sarežģītu tradicionālo instalāciju — mazāk vadu, mazāk darba.</p></div></li>
-        <li><span class="num">02</span><div><h3 data-i18n="save.2.t">Gudrs apgaismojums</h3><p class="muted" data-i18n="save.2.d">Gaisma izslēdzas pati, kad telpā neviena nav. Kustības sensori un grafiki dara pārējo.</p></div></li>
-        <li><span class="num">03</span><div><h3 data-i18n="save.3.t">Apkure pēc elektrības cenas</h3><p class="muted" data-i18n="save.3.d">Māja sasilst lētajās stundās un taupa dārgajās — ietaupījums līdz 30%.</p></div></li>
-        <li><span class="num">04</span><div><h3 data-i18n="save.4.t">Bez gaidīšanas režīma</h3><p class="muted" data-i18n="save.4.d">Gudrās rozetes atslēdz ierīces, kas tērē strāvu “miegā” — līdz 10% no kopējā patēriņa.</p></div></li>
-        <li><span class="num">05</span><div><h3 data-i18n="save.5.t">Aizsardzība pret noplūdēm</h3><p class="muted" data-i18n="save.5.d">Sensors paziņo par noplūdi un pats aizver ūdeni, pirms rodas dārgi bojājumi.</p></div></li>
-        <li><span class="num">06</span><div><h3 data-i18n="save.6.t">Gudra ventilācija un klimats</h3><p class="muted" data-i18n="save.6.d">Ventilācija strādā pēc CO₂ līmeņa un āra temperatūras — komforts bez lieka patēriņa.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="cases" class="section">
     <div class="wrap stack-48">
       <div class="section-head">
-        <h2 data-i18n="cases.title">Gadījumi no dzīves</h2>
-        <p class="muted" data-i18n="cases.lead">Reāli uzdevumi, ko atrisinājām lētāk nekā ar “gatavu” risinājumu no veikala.</p>
+        <h2 data-i18n="more.title">Uzziniet vairāk</h2>
       </div>
-      <div class="grid-3">
-        <article class="card case">
-          <h3 data-i18n="case1.t">Ieejas vārti privātmājai</h3>
-          <p class="muted" data-i18n="case1.d">Vārti atveras paši, kad telefons iebrauc ciematā — nav jāgaida pie vārtiem.</p>
-          <dl class="compare">
-            <div><dt data-i18n="case1.a">Gatava SIM sistēma</dt><dd class="old" data-i18n="case1.ap">150 € + 5 €/mēn.</dd></div>
-            <div><dt class="strong" data-i18n="case.ours">Mūsu risinājums</dt><dd class="strong" data-i18n="case1.bp">20 €</dd></div>
-          </dl>
-          <span class="saving" data-i18n="case1.s">Ietaupījums ~130 € + 5 €/mēn.</span>
-        </article>
-        <article class="card case">
-          <h3 data-i18n="case2.t">Cirkulācijas sūknis karstajam ūdenim</h3>
-          <p class="muted" data-i18n="case2.d">Karsts ūdens krānā uzreiz. Sūknis ieslēdzas tikai tad, kad mājās ir cilvēki un ūdens atdzisis zem 40 °C.</p>
-          <dl class="compare">
-            <div><dt data-i18n="case2.a">Smart sūknis</dt><dd class="old" data-i18n="case2.ap">350 €</dd></div>
-            <div><dt class="strong" data-i18n="case2.b">Parasts sūknis + gudrā rozete</dt><dd class="strong" data-i18n="case2.bp">128 €</dd></div>
-          </dl>
-          <span class="saving" data-i18n="case2.s">Ietaupījums ~222 €</span>
-        </article>
-        <article class="card case">
-          <h3 data-i18n="case3.t">CO₂ sensori rekuperatoram</h3>
-          <p class="muted" data-i18n="case3.d">Sensors katrā telpā, rekuperators strādā pēc sliktākā rādījuma — gaiss ir labs visur, ne tikai vienā istabā.</p>
-          <dl class="compare">
-            <div><dt data-i18n="case3.a">Ražotāja sensors (1 telpa)</dt><dd class="old" data-i18n="case3.ap">180 €</dd></div>
-            <div><dt class="strong" data-i18n="case3.b">3 telpas × 30 €</dt><dd class="strong" data-i18n="case3.bp">90 €</dd></div>
-          </dl>
-          <span class="saving" data-i18n="case3.s">Divreiz lētāk un visās telpās</span>
-        </article>
+      <div class="teasers">
+        <a class="teaser" href="/risinajumi/"><img src="/assets/img/page-solutions.svg" alt="" width="480" height="320" loading="lazy"><span class="t-body"><b data-i18n="nav.solutions">Risinājumi</b><span class="muted" data-i18n="more.sol">Kāpēc Home Assistant, kā tas ietaupa naudu un reāli piemēri ar cenām.</span></span></a>
+        <a class="teaser" href="/ka-stradajam/"><img src="/assets/img/page-how.svg" alt="" width="480" height="320" loading="lazy"><span class="t-body"><b data-i18n="nav.how">Kā strādājam</b><span class="muted" data-i18n="more.how">No konsultācijas līdz gatavai sistēmai — 4 vienkārši soļi.</span></span></a>
+        <a class="teaser" href="/ka-stradajam/#remote"><img src="/assets/img/page-remote.svg" alt="" width="480" height="320" loading="lazy"><span class="t-body"><b data-i18n="nav.remote">Attālinātā piekļuve</b><span class="muted" data-i18n="more.rem">Jūsu māja telefonā no jebkuras vietas — bez abonēšanas maksas.</span></span></a>
       </div>
     </div>
   </section>
 
-  <section id="services" class="section white">
-    <div class="wrap stack-48">
-      <div class="section-head">
-        <h2 data-i18n="process.title">Kā mēs strādājam</h2>
-        <a class="btn" href="#contact" data-i18n="process.cta">Pieteikt konsultāciju</a>
-      </div>
-      <ol class="steps-4">
-        <li><span class="num">01</span><h3 data-i18n="p1.t">Konsultācija</h3><p class="muted" data-i18n="p1.d">Saprotam jūsu vajadzības un piedāvājam labāko risinājumu mājoklim.</p></li>
-        <li><span class="num">02</span><h3 data-i18n="p2.t">Projektēšana</h3><p class="muted" data-i18n="p2.d">Detalizēts projekts ar visām nepieciešamajām ierīcēm un izmaksām.</p></li>
-        <li><span class="num">03</span><h3 data-i18n="p3.t">Uzstādīšana</h3><p class="muted" data-i18n="p3.d">Uzstādām un konfigurējam sistēmu, ieskaitot attālināto piekļuvi. Jums atliek lietot.</p></li>
-        <li><span class="num">04</span><h3 data-i18n="p4.t">Uzturēšana</h3><p class="muted" data-i18n="p4.d">Atbalsts, atjauninājumi un sistēmas paplašināšana jebkurā brīdī.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="remote" class="section dark">
-    <div class="wrap hero-row">
-      <div class="stack-20 remote-text">
-        <div class="eyebrow plain" data-i18n="remote.eyebrow">Attālinātā piekļuve</div>
-        <h2 data-i18n="remote.title">Jūsu māja telefonā — no jebkuras vietas</h2>
-        <p class="lead-sm" data-i18n="remote.lead">Droša piekļuve jūsu Home Assistant caur Cloudflare Tunnel: bez portu atvēršanas maršrutētājā, bez statiskās IP un bez abonēšanas maksas.</p>
-        <div class="actions">
-          <a class="btn btn-lime btn-lg" href="/portal/#setup" data-i18n="remote.cta">Pieslēgt attālināto piekļuvi</a>
-          <a class="btn btn-ghost-dark btn-lg" href="/portal/" data-i18n="remote.cta2">Man jau ir savienojums</a>
-        </div>
-      </div>
-      <ol class="remote-steps">
-        <li><span class="badge">1</span><div><h3 data-i18n="remote.1.t">Izvēlieties adresi</h3><p data-i18n-html="remote.1.d">Piemēram, <span class="mono">majas-nams.smarthomelatvija.lv</span></p></div></li>
-        <li><span class="badge">2</span><div><h3 data-i18n="remote.2.t">Ielīmējiet atslēgu</h3><p data-i18n="remote.2.d">Portāls izveido jūsu personīgo atslēgu. Jūs to ielīmējat Cloudflared lietotnē savā Home Assistant.</p></div></li>
-        <li><span class="badge">3</span><div><h3 data-i18n="remote.3.t">Atveriet māju no jebkuras vietas</h3><p data-i18n="remote.3.d">Portāls pats pārbauda savienojumu. Ja kaut kas neizdodas — mēs redzam statusu un palīdzam.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="faq" class="section">
-    <div class="wrap split">
-      <div class="split-side stack-20">
-        <h2 data-i18n="faq.title">Biežāk uzdotie jautājumi</h2>
-      </div>
-      <div class="faq">
-        <details><summary data-i18n="faq.q1">Kas ir Home Assistant?</summary><p class="muted" data-i18n="faq.a1">Home Assistant ir bezmaksas atvērtā koda platforma gudrās mājas vadībai. Tā darbojas lokāli jūsu mājās, nodrošinot maksimālu drošību un privātumu, un atbalsta vairāk nekā 3000 dažādu ierīču integrācijas.</p></details>
-        <details><summary data-i18n="faq.q2">Cik izmaksā gudrās mājas ierīkošana?</summary><p class="muted" data-i18n="faq.a2">Izmaksas ir atkarīgas no mājokļa lieluma un vēlamajām funkcijām. Vienkārša sistēma dzīvoklim var sākties no ~400 EUR, bet pilnīga mājas automatizācija var sasniegt vairākus tūkstošus. Izmantojiet mūsu kalkulatoru, lai iegūtu aptuvenu aprēķinu.</p></details>
-        <details><summary data-i18n="faq.q3">Vai man vajag internetu, lai sistēma darbotos?</summary><p class="muted" data-i18n="faq.a3">Nē, Home Assistant darbojas pilnībā lokāli. Internets ir nepieciešams tikai sākotnējai uzstādīšanai un atjauninājumiem. Visas automatizācijas turpina darboties arī bez interneta savienojuma.</p></details>
-        <details><summary data-i18n="faq.q4">Kādas ierīces ir saderīgas ar Home Assistant?</summary><p class="muted" data-i18n="faq.a4">Home Assistant atbalsta vairāk nekā 3000 integrācijas — Zigbee, Z-Wave, Wi-Fi, Bluetooth ierīces un daudzas citas. Populāri zīmoli kā IKEA, Xiaomi, Philips Hue, Sonoff, Shelly un daudzi citi ir pilnībā saderīgi.</p></details>
-        <details><summary data-i18n="faq.q5">Cik ilgs ir uzstādīšanas process?</summary><p class="muted" data-i18n="faq.a5">Vienkārša sistēma var tikt uzstādīta dažu stundu laikā. Sarežģītāki projekti ar daudzām ierīcēm un automatizācijām var aizņemt 1–3 dienas. Pirms uzstādīšanas mēs veicam detalizētu plānošanu, lai process būtu pēc iespējas ātrāks.</p></details>
-        <details><summary data-i18n="faq.q6">Vai es pats varu pievienot jaunas ierīces pēc uzstādīšanas?</summary><p class="muted" data-i18n="faq.a6">Jā! Home Assistant ir paredzēts, lai to varētu paplašināt. Mēs apmācām jūs pamata darbībās, un jūs varēsiet pievienot jaunas ierīces un automatizācijas patstāvīgi. Protams, mēs vienmēr esam pieejami, ja nepieciešama palīdzība.</p></details>
-        <details><summary data-i18n="faq.q7">Kad ir labākais laiks sākt domāt par gudro māju?</summary><p class="muted" data-i18n="faq.a7">Ideālākais brīdis ir pirms elektroinstalācijas darbiem — piemēram, remonta vai jaunbūves laikā. Tā jūs varēsiet pareizi ieplānot vadojumu, izvairīties no liekām izmaksām un nodrošināt, ka viss ir sagatavots gudrajai mājai jau no paša sākuma.</p></details>
+  <section class="section cta-band">
+    <div class="wrap cta-row">
+      <h2 data-i18n="cta.band">Gatavi sākt? Aprēķiniet izmaksas vai uzrakstiet mums.</h2>
+      <div class="actions">
+        <a class="btn btn-lime btn-lg" href="/calculator/" data-i18n="cta.calc">Aprēķināt izmaksas</a>
+        <a class="btn btn-lg" href="/kontakti/" data-i18n="cta.contact">Sazināties</a>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="section contact-section">
-    <div class="wrap">
-      <div class="contact-card">
-        <div class="stack-20 contact-side">
-          <h2 data-i18n="contact.title">Parunāsim par jūsu māju</h2>
-          <p class="muted" data-i18n="contact.lead">Atstājiet kontaktus — sazināšos 24 stundu laikā.</p>
-          <div class="contact-links">
-            <a href="tel:+37129814911"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>+371 29814911</a>
-            <a href="mailto:keziks.dmitrijs@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>keziks.dmitrijs@gmail.com</a>
-          </div>
-        </div>
-        <form class="contact-form" id="contact-form" novalidate>
-          <div class="field">
-            <label for="c-name" data-i18n="form.name">Vārds</label>
-            <input class="input" id="c-name" name="name" type="text" autocomplete="name" maxlength="120" required>
-          </div>
-          <div class="field">
-            <label for="c-phone" data-i18n="form.phone">Telefons</label>
-            <input class="input" id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
-          </div>
-          <div class="field wide">
-            <label for="c-email" data-i18n="form.email">E-pasts</label>
-            <input class="input" id="c-email" name="email" type="email" autocomplete="email" maxlength="200">
-          </div>
-          <fieldset class="field wide topics">
-            <legend data-i18n="form.topics">Kas jūs interesē? (var izvēlēties vairākus)</legend>
-            <div class="topic-chips" id="topic-chips"></div>
-          </fieldset>
-          <div class="field wide">
-            <label for="c-msg" data-i18n="form.message">Pastāstiet par savu mājokli un vēlmēm</label>
-            <textarea class="textarea" id="c-msg" name="message" rows="4" maxlength="4000"></textarea>
-          </div>
-          <div class="hp-field" aria-hidden="true">
-            <label for="c-website">Website</label>
-            <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <div class="wide form-foot">
-            <button class="btn" type="submit" data-i18n="form.send">Nosūtīt</button>
-            <span class="hint" data-i18n="form.privacy">Jūsu dati tiek izmantoti tikai, lai ar jums sazinātos.</span>
-          </div>
-          <div class="wide notice" id="contact-status" role="status" hidden></div>
-        </form>
-      </div>
-    </div>
-  </section>
 </main>
 
 <div class="mobile-bar" id="mobile-bar">
   <a class="btn btn-ghost" href="tel:+37129814911"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span data-i18n="bar.call">Zvanīt</span></a>
-  <a class="btn btn-lime" href="#contact" data-i18n="bar.request">Pieteikties</a>
+  <a class="btn btn-lime" href="/kontakti/" data-i18n="bar.request">Pieteikties</a>
 </div>
 
 <footer class="site-footer dark">
@@ -328,9 +274,9 @@
     </a>
     <nav class="footer-nav" aria-label="Kājene">
       <a href="/calculator/" data-i18n="footer.calc">Kalkulators</a>
-      <a href="#faq" data-i18n="nav.faq">BUJ</a>
+      <a href="/buj/" data-i18n="nav.faq">BUJ</a>
       <a href="/portal/" data-i18n="nav.portal">Klienta portāls</a>
-      <a href="#contact" data-i18n="nav.contact">Kontakti</a>
+      <a href="/kontakti/" data-i18n="nav.contact">Kontakti</a>
     </nav>
     <span>© <span id="year">2026</span> SmartHomeLatvija.lv</span>
   </div>

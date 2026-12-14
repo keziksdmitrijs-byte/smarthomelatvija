@@ -218,10 +218,8 @@ function renderResult() {
       <span class="hint">${esc(t.note)}</span>
     </div>`;
   $('goal-cta').addEventListener('click', () => {
-    for (const id of selected) topics.add(id);
-    renderTopics();
-    $('contact').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    setTimeout(() => $('c-name')?.focus({ preventScroll: true }), 500);
+    try { sessionStorage.setItem('shl_topics', JSON.stringify([...selected])); } catch { /* storage blocked */ }
+    location.href = L() === 'lv' ? '/kontakti/' : `/kontakti/?lang=${L()}`;
   });
 }
 function initGoals() {
@@ -256,6 +254,11 @@ function initTopics() {
     box.querySelector(`[data-id="${id}"]`)?.focus();
   });
   // Runs before site.js's submit handler (registered first): add chosen topics to the message.
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('shl_topics') || '[]');
+    saved.forEach((id) => GOALS.some((x) => x.id === id) && topics.add(id));
+    sessionStorage.removeItem('shl_topics');
+  } catch { /* storage blocked */ }
   const form = $('contact-form');
   form.addEventListener('submit', () => {
     if (!topics.size) return;
