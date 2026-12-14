@@ -26,5 +26,5 @@ DEMO_MODE = "false"
 binding = "DB"
 database_name = "smarthomelatvija"
 # Replace with the id printed by: npx wrangler d1 create smarthomelatvija
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "649385ee-f5da-4b2f-b970-810a17d7b07e"
 migrations_dir = "migrations"
