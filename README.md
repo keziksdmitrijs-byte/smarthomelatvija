@@ -68,7 +68,9 @@ npm run dev                         # http://localhost:8788
 
 5. **Домен.** Pages-проект → Custom domains → `smarthomelatvija.lv`. Зона домена должна быть в Cloudflare.
 
-6. **Защита админки (рекомендуется).** Zero Trust → Access → Applications → Self-hosted: пути `smarthomelatvija.lv/admin*` и `smarthomelatvija.lv/api/admin*`, доступ только для вашего e-mail. Бесплатно до 50 пользователей. Пароль админки при этом остаётся вторым уровнем защиты.
+6. **Защита админки (настроено).** Access-приложение «SmartHomeLatvija admin»: `smarthomelatvija.lv/admin*` и `smarthomelatvija.lv/api/admin*`, вход только по коду на e-mail владельца. На других адресах (`www`, `*.pages.dev`) `functions/_middleware.js` перенаправляет `/admin` на основной домен и закрывает `/api/admin`.
+
+   Было в инструкции: Zero Trust → Access → Applications → Self-hosted: пути `smarthomelatvija.lv/admin*` и `smarthomelatvija.lv/api/admin*`, доступ только для вашего e-mail. Бесплатно до 50 пользователей. Пароль админки при этом остаётся вторым уровнем защиты.
 
 Остальные настройки — в `wrangler.toml` (`[vars]`): `BASE_DOMAIN`, `DEFAULT_SERVICE`, `MAX_CONNECTIONS_PER_CLIENT`, `ALLOW_SIGNUP`, `DNS_RECORD_LIMIT`.
 
