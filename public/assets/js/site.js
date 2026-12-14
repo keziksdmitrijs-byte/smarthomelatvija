@@ -221,3 +221,15 @@ form.addEventListener('submit', async (e) => {
     btn.disabled = false;
   }
 });
+
+// Estimate passed from the calculator page → pre-fill the message.
+try {
+  const fromCalc = sessionStorage.getItem('shl_calc');
+  const msg = document.getElementById('c-msg');
+  if (fromCalc && msg && !msg.value) {
+    msg.value = fromCalc;
+    sessionStorage.removeItem('shl_calc');
+  }
+} catch {
+  /* storage blocked */
+}

@@ -29,10 +29,10 @@ export function validateService(raw, fallback) {
   try {
     url = new URL(value);
   } catch {
-    throw new HttpError(400, 'service_format', 'Local address must look like http://homeassistant.local:8123');
+    throw new HttpError(400, 'service_format', 'Local address must look like http://homeassistant:8123');
   }
   if (!['http:', 'https:'].includes(url.protocol) || !url.hostname || url.username || url.password) {
-    throw new HttpError(400, 'service_format', 'Local address must look like http://homeassistant.local:8123');
+    throw new HttpError(400, 'service_format', 'Local address must look like http://homeassistant:8123');
   }
   return `${url.protocol}//${url.host}`;
 }

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gudrās mājas izmaksu kalkulators | SmartHomeLatvija</title>
+<meta name="description" content="Aprēķiniet aptuvenās gudrās mājas ierīkošanas izmaksas ar Home Assistant: ierīces, uzstādīšana un projekta cena.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="lv" href="https://smarthomelatvija.lv/calculator/">
+<link rel="alternate" hreflang="ru" href="https://smarthomelatvija.lv/calculator/?lang=ru">
+<link rel="alternate" hreflang="en" href="https://smarthomelatvija.lv/calculator/?lang=en">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/calc.css">
+<script type="module" src="/assets/js/calc.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Pāriet uz saturu</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="logo" href="/" aria-label="SmartHomeLatvija">
+      <svg width="30" height="30" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#C8F169"/><path d="M7 14.5 14 8.5l7 6V21a1 1 0 0 1-1 1h-3.5v-4.5h-5V22H8a1 1 0 0 1-1-1v-6.5Z" stroke="#0D1B24" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>SmartHomeLatvija</span>
+    </a>
+    <div class="header-actions">
+      <a class="btn btn-ghost-dark btn-sm" href="/" data-i18n="back.home">← Uz sākumu</a>
+      <div class="lang-switch" role="group" aria-label="Valoda / Язык / Language">
+        <button type="button" data-lang="lv" aria-pressed="true">LV</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="calc-page">
+  <div class="wrap calc-wrap">
+    <div class="calc-head">
+      <h1 data-i18n="title">Izmaksu kalkulators</h1>
+      <p class="muted" data-i18n="subtitle">Aprēķiniet aptuvenās gudrās mājas ierīkošanas izmaksas</p>
+    </div>
+
+    <div class="calc-card">
+      <div class="calc-progress">
+        <span class="muted"><span data-i18n="step">Solis</span> <span id="step-no">1</span> / 3</span>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      </div>
+
+      <section class="calc-step" data-step="1">
+        <div class="range-field">
+          <label for="rooms"><span data-i18n="rooms">Telpu skaits</span> <output id="rooms-out" for="rooms">3</output></label>
+          <input type="range" id="rooms" min="1" max="10" value="3">
+          <div class="range-ends"><span>1</span><span>10</span></div>
+        </div>
+        <div class="range-field">
+          <label for="bedrooms"><span data-i18n="bedrooms">Guļamistabu skaits</span> <output id="bedrooms-out" for="bedrooms">2</output></label>
+          <input type="range" id="bedrooms" min="1" max="6" value="2">
+          <div class="range-ends"><span>1</span><span>6</span></div>
+        </div>
+      </section>
+
+      <section class="calc-step" data-step="2" hidden>
+        <h2 data-i18n="select">Izvēlieties automatizācijas iespējas</h2>
+        <div class="opt-grid" id="options"></div>
+      </section>
+
+      <section class="calc-step" data-step="3" hidden>
+        <h2 data-i18n="result">Jūsu gudrās mājas aprēķins</h2>
+        <ul class="calc-lines" id="lines"></ul>
+        <div class="calc-sum">
+          <div><span data-i18n="devices">Aptuvens ierīču skaits</span><b id="sum-devices"></b></div>
+          <div><span data-i18n="install">Uzstādīšanas izmaksas</span><b id="sum-install"></b></div>
+          <div class="total"><span data-i18n="total">Projekta cena</span><b id="sum-total"></b></div>
+        </div>
+        <p class="hint" data-i18n="disclaimer">* Cenas ir aptuvenas. Precīzu piedāvājumu saņemsiet pēc konsultācijas.</p>
+        <a class="btn btn-lime btn-lg calc-quote" id="quote" href="/#contact" data-i18n="quote">Pieprasīt precīzu piedāvājumu</a>
+      </section>
+
+      <div class="calc-nav">
+        <button class="btn btn-ghost" type="button" id="prev" data-i18n="back">Atpakaļ</button>
+        <button class="btn btn-lime" type="button" id="next" data-i18n="next">Tālāk</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer dark">
+  <div class="wrap footer-row">
+    <a class="logo" href="/">
+      <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#C8F169"/><path d="M7 14.5 14 8.5l7 6V21a1 1 0 0 1-1 1h-3.5v-4.5h-5V22H8a1 1 0 0 1-1-1v-6.5Z" stroke="#0D1B24" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>SmartHomeLatvija.lv</span>
+    </a>
+    <nav class="footer-nav" aria-label="Kājene">
+      <a href="/#faq" data-i18n="nav.faq">BUJ</a>
+      <a href="/portal/" data-i18n="nav.portal">Klienta portāls</a>
+      <a href="/#contact" data-i18n="nav.contact">Kontakti</a>
+    </nav>
+    <span>© <span id="year">2026</span> SmartHomeLatvija.lv</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -12,7 +12,7 @@ pages_build_output_dir = "public"
 # Client addresses look like <name>.BASE_DOMAIN — the zone must be on Cloudflare.
 BASE_DOMAIN = "smarthomelatvija.lv"
 # Where cloudflared on the client's Home Assistant should send traffic.
-DEFAULT_SERVICE = "http://homeassistant.local:8123"
+DEFAULT_SERVICE = "http://homeassistant:8123"
 # How many homes one client account may connect.
 MAX_CONNECTIONS_PER_CLIENT = "3"
 # "true" lets anyone register without an invite link. Keep "false" in production.

@@ -19,7 +19,7 @@ test('address names', () => {
 });
 
 test('local Home Assistant address', () => {
-  assert.equal(validateService('', 'http://homeassistant.local:8123'), 'http://homeassistant.local:8123');
+  assert.equal(validateService('', 'http://homeassistant:8123'), 'http://homeassistant:8123');
   assert.equal(validateService('http://192.168.1.10:8123/lovelace'), 'http://192.168.1.10:8123');
   assert.throws(() => validateService('ftp://x'));
   assert.throws(() => validateService('http://user:pass@host'));

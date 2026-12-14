@@ -71,7 +71,7 @@ export async function checkName(env, rawName, cf = cloudflare(env)) {
 export async function createConnection(env, { user, name: rawName, service: rawService, actor }) {
   if (!env.BASE_DOMAIN) throw new HttpError(500, 'config', 'BASE_DOMAIN is not configured');
   const cf = cloudflare(env);
-  const service = validateService(rawService, env.DEFAULT_SERVICE || 'http://homeassistant.local:8123');
+  const service = validateService(rawService, env.DEFAULT_SERVICE || 'http://homeassistant:8123');
 
   const max = Number(env.MAX_CONNECTIONS_PER_CLIENT || 3);
   const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM connections WHERE user_id = ? AND state = 'active'")
